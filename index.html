@@ -1,365 +1,1210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aakash Kumar Jha | Senior Data Engineer</title>
- 
-  <!-- Google Inter Font -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
- 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aakash Kumar Jha — Senior Data Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
   <style>
-
+    /* ─── Variables ─────────────────────────────────────────── */
     :root {
-
-      --primary: #2563eb;
-
-      --text-dark: #111827;
-
-      --text-light: #4b5563;
-
-      --bg-light: #f9fafb;
-
-      --border: #e5e7eb;
-
+      --bg:       #07080d;
+      --bg1:      #0c0e16;
+      --bg2:      #111422;
+      --card:     #131728;
+      --card-h:   #181d30;
+      --border:   rgba(255,255,255,0.07);
+      --blue:     #4f8fff;
+      --cyan:     #00e0c0;
+      --glow:     rgba(79,143,255,0.18);
+      --glow2:    rgba(0,224,192,0.12);
+      --txt:      #dce3f0;
+      --txt2:     #8893a8;
+      --txt3:     #556070;
+      --r:        10px;
+      --r2:       16px;
     }
- 
-    * {
 
-      margin: 0;
+    /* ─── Reset ─────────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
 
-      padding: 0;
-
-      box-sizing: border-box;
-
-    }
- 
     body {
-
-      font-family: 'Inter', sans-serif;
-
-      background-color: #ffffff;
-
-      color: var(--text-dark);
-
-      line-height: 1.6;
-
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.7;
+      overflow-x: hidden;
     }
- 
-    .container {
 
-      max-width: 1100px;
+    ::selection { background: rgba(79,143,255,0.35); color: #fff; }
 
-      margin: auto;
-
-      padding: 40px 20px;
-
+    /* ─── Dot grid background ────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(79,143,255,0.13) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 0;
     }
- 
-    header {
 
-      text-align: center;
-
-      margin-bottom: 50px;
-
+    /* ─── Noise overlay ──────────────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
     }
- 
-    header img {
 
-      width: 140px;
-
-      height: 140px;
-
+    /* ─── Ambient glows ──────────────────────────────────────── */
+    .glow-orb {
+      position: fixed;
       border-radius: 50%;
-
-      object-fit: cover;
-
-      margin-bottom: 20px;
-
-      border: 3px solid var(--border);
-
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
     }
- 
-    h1 {
-
-      font-size: 2rem;
-
-      font-weight: 700;
-
+    .glow-orb.a {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(79,143,255,0.14), transparent 70%);
+      top: -100px; left: -120px;
     }
- 
-    .title {
-
-      font-size: 1.1rem;
-
-      color: var(--primary);
-
-      font-weight: 500;
-
-      margin-top: 5px;
-
+    .glow-orb.b {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(0,224,192,0.10), transparent 70%);
+      bottom: 5%; right: -80px;
     }
- 
-    .intro {
 
-      margin-top: 15px;
-
-      color: var(--text-light);
-
-      max-width: 750px;
-
-      margin-left: auto;
-
-      margin-right: auto;
-
-    }
- 
-    .contact {
-
-      margin-top: 20px;
-
-      font-size: 0.9rem;
-
-      color: var(--text-light);
-
-    }
- 
-    section {
-
-      margin-bottom: 50px;
-
-    }
- 
-    h2 {
-
-      font-size: 1.4rem;
-
-      margin-bottom: 20px;
-
-      border-bottom: 2px solid var(--border);
-
-      padding-bottom: 8px;
-
-    }
- 
-    .skills {
-
+    /* ─── Navbar ─────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 40px;
+      height: 64px;
       display: flex;
-
-      flex-wrap: wrap;
-
-      gap: 10px;
-
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7,8,13,0.7);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
     }
- 
-    .skill {
 
-      background: var(--bg-light);
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--blue);
+      letter-spacing: 0.04em;
+    }
+    .nav-logo span { color: var(--cyan); }
 
-      padding: 8px 12px;
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--txt2);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 1px;
+      background: var(--cyan);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--txt); }
+    .nav-links a:hover::after { width: 100%; }
 
+    .nav-cta {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      padding: 8px 18px;
       border-radius: 6px;
-
-      font-size: 0.85rem;
-
-      border: 1px solid var(--border);
-
+      background: transparent;
+      color: var(--blue);
+      border: 1px solid rgba(79,143,255,0.4);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.04em;
     }
- 
-    .job {
-
-      margin-bottom: 30px;
-
+    .nav-cta:hover {
+      background: rgba(79,143,255,0.1);
+      border-color: var(--blue);
+      box-shadow: 0 0 16px rgba(79,143,255,0.2);
     }
- 
-    .job h3 {
 
-      font-size: 1.05rem;
-
-      font-weight: 600;
-
+    /* ─── Sections layout ────────────────────────────────────── */
+    section, #hero {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 100px 32px;
     }
- 
-    .job-meta {
 
-      font-size: 0.85rem;
-
-      color: var(--text-light);
-
-      margin-bottom: 8px;
-
+    /* ─── Section label ──────────────────────────────────────── */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
     }
- 
-    ul {
-
-      padding-left: 18px;
-
-      margin-top: 8px;
-
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 1px;
+      background: var(--cyan);
     }
- 
-    ul li {
 
-      margin-bottom: 6px;
-
-      font-size: 0.9rem;
-
+    h2.section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 56px;
     }
- 
-    .project-card {
 
-      background: var(--bg-light);
+    /* ─── HERO ───────────────────────────────────────────────── */
+    #hero {
+      padding-top: 160px;
+      padding-bottom: 120px;
+      display: flex;
+      flex-direction: column;
+      max-width: 1040px;
+    }
 
-      padding: 20px;
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s forwards;
+    }
 
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      border: 1px solid rgba(0,224,192,0.3);
+      background: rgba(0,224,192,0.06);
+      padding: 5px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.08em;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: #fff;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.25s forwards;
+    }
+
+    .hero-name .accent {
+      background: linear-gradient(120deg, var(--blue) 0%, var(--cyan) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-title {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--txt2);
+      margin-top: 18px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-title .hl { color: var(--blue); }
+
+    .hero-desc {
+      max-width: 580px;
+      font-size: 1rem;
+      color: var(--txt2);
+      font-weight: 300;
+      margin-top: 28px;
+      line-height: 1.75;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.55s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 44px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.7s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
       border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), #3a72cc);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(79,143,255,0.32);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(79,143,255,0.45);
+    }
 
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      color: var(--txt);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
       border: 1px solid var(--border);
-
+      background: rgba(255,255,255,0.03);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
     }
- 
-    footer {
+    .btn-ghost:hover {
+      border-color: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-2px);
+    }
 
-      text-align: center;
+    .hero-metrics {
+      display: flex;
+      gap: 48px;
+      margin-top: 72px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.85s forwards;
+    }
+    .metric { }
+    .metric-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(120deg, #fff 0%, var(--txt2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .metric-num .unit { font-size: 1.4rem; }
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--txt3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-family: 'DM Mono', monospace;
+      margin-top: 2px;
+    }
 
-      padding: 20px;
-
-      font-size: 0.85rem;
-
-      color: var(--text-light);
-
+    /* ─── Scrolling divider ──────────────────────────────────── */
+    .ticker-wrap {
+      position: relative;
+      z-index: 1;
+      background: var(--bg1);
       border-top: 1px solid var(--border);
-
-      margin-top: 50px;
-
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      overflow: hidden;
     }
- 
+    .ticker {
+      display: flex;
+      gap: 0;
+      white-space: nowrap;
+      animation: ticker 22s linear infinite;
+    }
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--txt3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-right: 48px;
+    }
+    .ticker-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── Skills ─────────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 24px;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .skill-group:hover {
+      border-color: rgba(79,143,255,0.3);
+      background: var(--card-h);
+      transform: translateY(-3px);
+    }
+    .skill-group-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--blue);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-group-title svg { opacity: 0.8; }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .stag {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.04);
+      color: var(--txt2);
+      border: 1px solid rgba(255,255,255,0.06);
+      font-weight: 400;
+      transition: background 0.2s, color 0.2s;
+    }
+    .stag:hover {
+      background: rgba(79,143,255,0.12);
+      color: var(--blue);
+      border-color: rgba(79,143,255,0.25);
+    }
+
+    /* ─── Experience ─────────────────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--blue), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+    .tl-dot {
+      position: absolute;
+      left: -36px;
+      top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 14px rgba(79,143,255,0.6);
+      border: 2px solid var(--bg);
+    }
+
+    .tl-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .tl-role {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .tl-company {
+      font-size: 0.85rem;
+      color: var(--cyan);
+      font-weight: 400;
+    }
+    .tl-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--txt3);
+      background: rgba(255,255,255,0.04);
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .tl-location {
+      font-size: 0.8rem;
+      color: var(--txt3);
+      margin-bottom: 14px;
+    }
+    .tl-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .tl-points li {
+      font-size: 0.88rem;
+      color: var(--txt2);
+      padding-left: 18px;
+      position: relative;
+      line-height: 1.65;
+    }
+    .tl-points li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-size: 0.75rem;
+      top: 2px;
+    }
+
+    /* ─── Project ─────────────────────────────────────────────── */
+    .project-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 700px) { .project-feature { grid-template-columns: 1fr; } }
+
+    .project-visual {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      aspect-ratio: 4/3;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .project-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 40%, rgba(79,143,255,0.15), transparent 60%),
+                  radial-gradient(ellipse at 70% 70%, rgba(0,224,192,0.1), transparent 60%);
+    }
+
+    /* SVG pipeline diagram */
+    .pipeline-svg {
+      width: 80%;
+      opacity: 0.9;
+    }
+
+    .project-info {}
+    .project-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--cyan);
+      border: 1px solid rgba(0,224,192,0.3);
+      background: rgba(0,224,192,0.06);
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .project-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--txt2);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ptag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--blue);
+      background: rgba(79,143,255,0.08);
+      border: 1px solid rgba(79,143,255,0.2);
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+
+    /* ─── Education & Certs ──────────────────────────────────── */
+    .edu-cert-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 640px) { .edu-cert-grid { grid-template-columns: 1fr; } }
+
+    .ec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 28px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .ec-card:hover {
+      border-color: rgba(79,143,255,0.25);
+      transform: translateY(-3px);
+    }
+    .ec-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(79,143,255,0.1);
+      border: 1px solid rgba(79,143,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+    .ec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .ec-sub {
+      font-size: 0.82rem;
+      color: var(--txt3);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 4px;
+    }
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .cert-list li {
+      font-size: 0.84rem;
+      color: var(--txt2);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .cert-list li::before {
+      content: '✦';
+      color: var(--blue);
+      font-size: 0.55rem;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    /* ─── Contact strip ──────────────────────────────────────── */
+    #contact {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 60px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(79,143,255,0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .contact-box h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .contact-box p {
+      color: var(--txt2);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 36px;
+      position: relative;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      position: relative;
+    }
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.02em;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .contact-chip.mail {
+      background: linear-gradient(135deg, var(--blue), #3a72cc);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(79,143,255,0.3);
+    }
+    .contact-chip.mail:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(79,143,255,0.45); }
+    .contact-chip.linkedin {
+      background: rgba(255,255,255,0.04);
+      color: var(--txt);
+      border: 1px solid var(--border);
+    }
+    .contact-chip.linkedin:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+    .contact-chip.phone {
+      background: rgba(0,224,192,0.07);
+      color: var(--cyan);
+      border: 1px solid rgba(0,224,192,0.2);
+    }
+    .contact-chip.phone:hover { background: rgba(0,224,192,0.12); transform: translateY(-2px); }
+
+    /* ─── Footer ─────────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1040px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    footer p { font-size: 0.78rem; color: var(--txt3); }
+    footer .foot-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--blue);
+    }
+
+    /* ─── Animations ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s, transform 0.65s;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Mobile ─────────────────────────────────────────────── */
     @media (max-width: 768px) {
-
-      h1 {
-
-        font-size: 1.6rem;
-
-      }
-
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section, #hero { padding: 80px 20px; }
+      #hero { padding-top: 120px; }
+      .hero-metrics { gap: 28px; }
+      .contact-box { padding: 36px 24px; }
+      footer { justify-content: center; text-align: center; }
     }
-</style>
+
+    /* ─── Horizontal rule accent ─────────────────────────────── */
+    .hr-accent {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0 32px;
+      position: relative; z-index: 1;
+    }
+  </style>
 </head>
- 
+
 <body>
- 
-<div class="container">
- 
-  <header>
-<img src="../public/aakash-jha-profile.png" alt="Aakash Kumar Jha Profile Photo">
-<h1>Aakash Kumar Jha</h1>
-<div class="title">Senior Data Engineer | Azure Data Platform & GenAI Solutions</div>
-<p class="intro">
 
-      Senior Data Engineer with 7.5+ years of experience designing scalable Azure data platforms,
+<!-- Ambient glows -->
+<div class="glow-orb a"></div>
+<div class="glow-orb b"></div>
 
-      ETL pipelines, cloud migrations, and enterprise-grade analytics solutions across banking,
+<!-- ── NAVBAR ──────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">AKJ<span>.</span>dev</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:aakashkumarjha295@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
 
-      telecom, and retail domains.
-</p>
-<div class="contact">
+<!-- ── HERO ────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-eyebrow">
+    <span class="hero-badge"><span class="dot"></span>Available for new opportunities</span>
+  </div>
 
-      Pune, India | +91-7767984665 | 
-<a href="mailto:aakashkumarjha295@gmail.com">aakashkumarjha295@gmail.com</a> |
-<a href="https://linkedin.com/in/aakashkumarjha" target="_blank">LinkedIn</a>
-</div>
-</header>
- 
-  <section>
-<h2>Skills</h2>
-<div class="skills">
-<div class="skill">Java</div>
-<div class="skill">Python</div>
-<div class="skill">PySpark</div>
-<div class="skill">Spark SQL</div>
-<div class="skill">Microsoft Azure</div>
-<div class="skill">Azure Data Factory</div>
-<div class="skill">Azure Databricks</div>
-<div class="skill">Azure Synapse Analytics</div>
-<div class="skill">Azure Data Lake Gen2</div>
-<div class="skill">Delta Lake</div>
-<div class="skill">Kafka</div>
-<div class="skill">Docker</div>
-<div class="skill">Kubernetes</div>
-<div class="skill">Power BI</div>
-<div class="skill">Azure AI Search</div>
-<div class="skill">LangChain</div>
-</div>
+  <h1 class="hero-name">
+    Aakash<br><span class="accent">Kumar Jha</span>
+  </h1>
+
+  <p class="hero-title">
+    <span class="hl">Senior Data Engineer</span> — Azure Data Platform &amp; GenAI Solutions
+  </p>
+
+  <p class="hero-desc">
+    Building enterprise-grade data pipelines, cloud migrations, and AI-powered analytics
+    across banking, telecom &amp; retail — turning raw infrastructure into intelligent platforms.
+  </p>
+
+  <div class="hero-actions">
+    <a href="mailto:aakashkumarjha295@gmail.com" class="btn-primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Hire me
+    </a>
+    <a href="https://linkedin.com/in/aakashkumarjha" target="_blank" class="btn-ghost">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+  </div>
+
+  <div class="hero-metrics">
+    <div class="metric">
+      <div class="metric-num">7.5<span class="unit">+</span></div>
+      <div class="metric-label">Years experience</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">60<span class="unit">%</span></div>
+      <div class="metric-label">Efficiency gained</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">4</div>
+      <div class="metric-label">Certifications</div>
+    </div>
+    <div class="metric">
+      <div class="metric-num">3</div>
+      <div class="metric-label">Industry domains</div>
+    </div>
+  </div>
 </section>
- 
-  <section>
-<h2>Experience</h2>
- 
-    <div class="job">
-<h3>Senior Consultant – Thoughtworks</h3>
-<div class="job-meta">Pune, India | 03/2025 - Present</div>
-<ul>
-<li>Designed end-to-end Azure migration pipelines enabling enterprise RAG workloads.</li>
-<li>Implemented incremental ingestion improving freshness and efficiency.</li>
-<li>Owned architecture, delivery lifecycle, and cost optimization.</li>
-<li>Reduced resolution time by 60% through automation.</li>
-</ul>
+
+<!-- ── TICKER ───────────────────────────────────────────── -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <!-- duplicated for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span>Azure Data Factory</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Databricks</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>PySpark</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Delta Lake</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Azure Synapse Analytics</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Kafka</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>LangChain</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Azure AI Search</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>RAG Pipelines</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Kubernetes</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Power BI</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Azure Data Factory</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Databricks</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>PySpark</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Delta Lake</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Azure Synapse Analytics</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Kafka</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>LangChain</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Azure AI Search</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>RAG Pipelines</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Kubernetes</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Power BI</span>
+  </div>
 </div>
- 
-    <div class="job">
-<h3>Deputy Manager – _VOIS (Vodafone Ireland)</h3>
-<div class="job-meta">Pune, India | 09/2022 - 03/2025</div>
-<ul>
-<li>Led on-prem to Azure Data Lake migration initiatives.</li>
-<li>Processed large-scale datasets using PySpark & Databricks.</li>
-<li>Designed star schema models in Synapse & Azure SQL.</li>
-</ul>
+
+<!-- ── SKILLS ───────────────────────────────────────────── -->
+<section id="skills">
+  <div class="section-label">Core Expertise</div>
+  <h2 class="section-title">Skills &amp; Technologies</h2>
+
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Languages
+      </div>
+      <div class="skill-tags">
+        <span class="stag">Python</span>
+        <span class="stag">Java</span>
+        <span class="stag">PySpark</span>
+        <span class="stag">Spark SQL</span>
+        <span class="stag">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Azure Data Platform
+      </div>
+      <div class="skill-tags">
+        <span class="stag">Azure Data Factory</span>
+        <span class="stag">Databricks</span>
+        <span class="stag">Synapse Analytics</span>
+        <span class="stag">Data Lake Gen2</span>
+        <span class="stag">Delta Lake</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        Streaming &amp; Infra
+      </div>
+      <div class="skill-tags">
+        <span class="stag">Kafka</span>
+        <span class="stag">Docker</span>
+        <span class="stag">Kubernetes</span>
+        <span class="stag">Azure SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <div class="skill-group-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        AI &amp; Analytics
+      </div>
+      <div class="skill-tags">
+        <span class="stag">Azure AI Search</span>
+        <span class="stag">LangChain</span>
+        <span class="stag">RAG</span>
+        <span class="stag">Power BI</span>
+        <span class="stag">GenAI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr-accent"></div>
+
+<!-- ── EXPERIENCE ─────────────────────────────────────── -->
+<section id="experience">
+  <div class="section-label">Career</div>
+  <h2 class="section-title">Work Experience</h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-header">
+        <div>
+          <div class="tl-role">Senior Consultant</div>
+          <div class="tl-company">Thoughtworks</div>
+        </div>
+        <span class="tl-period">Mar 2025 — Present</span>
+      </div>
+      <div class="tl-location">📍 Pune, India</div>
+      <ul class="tl-points">
+        <li>Designed end-to-end Azure migration pipelines enabling enterprise-scale RAG workloads.</li>
+        <li>Implemented incremental data ingestion strategies, significantly improving data freshness and pipeline efficiency.</li>
+        <li>Owned full architecture and delivery lifecycle including cost optimization across Azure services.</li>
+        <li>Reduced issue resolution time by <strong style="color:#fff">60%</strong> through intelligent pipeline automation.</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--cyan); box-shadow: 0 0 14px rgba(0,224,192,0.6);"></div>
+      <div class="tl-header">
+        <div>
+          <div class="tl-role">Deputy Manager</div>
+          <div class="tl-company">_VOIS (Vodafone Ireland)</div>
+        </div>
+        <span class="tl-period">Sep 2022 — Mar 2025</span>
+      </div>
+      <div class="tl-location">📍 Pune, India</div>
+      <ul class="tl-points">
+        <li>Led on-premises to Azure Data Lake migration initiatives, delivering scalable cloud-first data architecture.</li>
+        <li>Processed large-scale telecom datasets using PySpark &amp; Databricks for analytics at scale.</li>
+        <li>Designed star schema dimensional models in Azure Synapse Analytics &amp; Azure SQL.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="hr-accent"></div>
+
+<!-- ── PROJECTS ────────────────────────────────────────── -->
+<section id="projects">
+  <div class="section-label">Featured Work</div>
+  <h2 class="section-title">Project Spotlight</h2>
+
+  <div class="project-feature reveal">
+    <div class="project-visual">
+      <!-- Inline SVG: data pipeline illustration -->
+      <svg class="pipeline-svg" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Nodes -->
+        <rect x="14" y="86" width="72" height="48" rx="8" fill="rgba(79,143,255,0.12)" stroke="rgba(79,143,255,0.4)" stroke-width="1.5"/>
+        <text x="50" y="105" font-family="DM Mono,monospace" font-size="8" fill="#4f8fff" text-anchor="middle">ServiceNow</text>
+        <text x="50" y="119" font-family="DM Mono,monospace" font-size="8" fill="#4f8fff" text-anchor="middle">Confluence</text>
+
+        <rect x="144" y="62" width="72" height="48" rx="8" fill="rgba(0,224,192,0.08)" stroke="rgba(0,224,192,0.35)" stroke-width="1.5"/>
+        <text x="180" y="81" font-family="DM Mono,monospace" font-size="8" fill="#00e0c0" text-anchor="middle">Azure</text>
+        <text x="180" y="95" font-family="DM Mono,monospace" font-size="8" fill="#00e0c0" text-anchor="middle">Data Lake</text>
+        <text x="180" y="103" font-family="DM Mono,monospace" font-size="7" fill="#556070" text-anchor="middle">Gen2</text>
+
+        <rect x="144" y="126" width="72" height="48" rx="8" fill="rgba(79,143,255,0.08)" stroke="rgba(79,143,255,0.3)" stroke-width="1.5"/>
+        <text x="180" y="145" font-family="DM Mono,monospace" font-size="8" fill="#4f8fff" text-anchor="middle">Azure AI</text>
+        <text x="180" y="159" font-family="DM Mono,monospace" font-size="8" fill="#4f8fff" text-anchor="middle">Search</text>
+
+        <rect x="274" y="86" width="72" height="48" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <text x="310" y="105" font-family="DM Mono,monospace" font-size="8" fill="#8893a8" text-anchor="middle">RAG</text>
+        <text x="310" y="119" font-family="DM Mono,monospace" font-size="8" fill="#8893a8" text-anchor="middle">Platform</text>
+
+        <!-- Arrows -->
+        <path d="M86 110 L144 86" stroke="rgba(79,143,255,0.5)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M86 110 L144 150" stroke="rgba(0,224,192,0.4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M216 86 L274 110" stroke="rgba(79,143,255,0.4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M216 150 L274 110" stroke="rgba(0,224,192,0.4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+        <!-- Moving dots on paths -->
+        <circle r="3" fill="#4f8fff" opacity="0.9">
+          <animateMotion dur="2.5s" repeatCount="indefinite" path="M86 110 L144 86"/>
+        </circle>
+        <circle r="3" fill="#00e0c0" opacity="0.9">
+          <animateMotion dur="2.5s" begin="0.8s" repeatCount="indefinite" path="M86 110 L144 150"/>
+        </circle>
+        <circle r="3" fill="#4f8fff" opacity="0.9">
+          <animateMotion dur="2.5s" begin="1.2s" repeatCount="indefinite" path="M216 86 L274 110"/>
+        </circle>
+        <circle r="3" fill="#00e0c0" opacity="0.9">
+          <animateMotion dur="2.5s" begin="0.4s" repeatCount="indefinite" path="M216 150 L274 110"/>
+        </circle>
+
+        <!-- ADF label top -->
+        <rect x="144" y="12" width="72" height="30" rx="6" fill="rgba(79,143,255,0.06)" stroke="rgba(79,143,255,0.2)" stroke-width="1"/>
+        <text x="180" y="23" font-family="DM Mono,monospace" font-size="7.5" fill="#556070" text-anchor="middle">Azure Data</text>
+        <text x="180" y="35" font-family="DM Mono,monospace" font-size="7.5" fill="#556070" text-anchor="middle">Factory</text>
+        <path d="M180 42 L180 62" stroke="rgba(79,143,255,0.25)" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <!-- LangChain label bottom -->
+        <rect x="144" y="192" width="72" height="24" rx="6" fill="rgba(0,224,192,0.04)" stroke="rgba(0,224,192,0.15)" stroke-width="1"/>
+        <text x="180" y="208" font-family="DM Mono,monospace" font-size="7.5" fill="#3a5a50" text-anchor="middle">LangChain</text>
+        <path d="M180 174 L180 192" stroke="rgba(0,224,192,0.2)" stroke-width="1" stroke-dasharray="3 3"/>
+      </svg>
+    </div>
+
+    <div class="project-info">
+      <div class="project-tag">✦ Featured Project</div>
+      <h3 class="project-name">Enterprise RAG<br>Knowledge Platform</h3>
+      <p class="project-desc">
+        Built an enterprise-grade Retrieval-Augmented Generation solution that ingests
+        structured data from ServiceNow and Confluence, processes it through Azure Data Factory
+        pipelines, and surfaces intelligent search via Azure AI Search and LangChain.
+      </p>
+      <div class="project-tech">
+        <span class="ptag">Azure Data Lake</span>
+        <span class="ptag">Azure AI Search</span>
+        <span class="ptag">LangChain</span>
+        <span class="ptag">PySpark</span>
+        <span class="ptag">Databricks</span>
+        <span class="ptag">Python</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr-accent"></div>
+
+<!-- ── EDUCATION & CERTS ──────────────────────────────── -->
+<section id="education">
+  <div class="section-label">Background</div>
+  <h2 class="section-title">Education &amp; Certifications</h2>
+
+  <div class="edu-cert-grid reveal">
+    <div class="ec-card">
+      <div class="ec-icon">🎓</div>
+      <div class="ec-title">B.E. Electronics &amp; Telecom Engineering</div>
+      <div class="ec-sub">Army Institute of Technology, Pune</div>
+      <div class="ec-sub" style="color:var(--txt3); margin-top:4px;">Graduated May 2017 · 70.58%</div>
+    </div>
+
+    <div class="ec-card">
+      <div class="ec-icon">🏆</div>
+      <div class="ec-title">Certifications</div>
+      <ul class="cert-list">
+        <li>AZ-900: Microsoft Azure Fundamentals</li>
+        <li>DP-900: Microsoft Azure Data Fundamentals</li>
+        <li>Google Generative AI Leader Certification</li>
+        <li>Databricks Generative AI Fundamentals</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────── -->
+<div id="contact">
+  <div class="contact-box reveal">
+    <h2>Let's build something<br>remarkable together.</h2>
+    <p>Open to Senior Data Engineering, Cloud Architecture, and GenAI platform roles. Based in Pune — open to remote.</p>
+    <div class="contact-links">
+      <a href="mailto:aakashkumarjha295@gmail.com" class="contact-chip mail">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        aakashkumarjha295@gmail.com
+      </a>
+      <a href="https://linkedin.com/in/aakashkumarjha" target="_blank" class="contact-chip linkedin">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:+917767984665" class="contact-chip phone">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.58 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.89a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.21z"/></svg>
+        +91-7767984665
+      </a>
+    </div>
+  </div>
 </div>
- 
-  </section>
- 
-  <section>
-<h2>Project</h2>
-<div class="project-card">
-<h3>🤖 Enterprise RAG Knowledge Platform</h3>
-<p>
 
-        Built enterprise-grade Retrieval-Augmented Generation solution using
-
-        Azure Data Lake, Azure AI Search, and structured ingestion pipelines
-
-        from ServiceNow and Confluence.
-</p>
-</div>
-</section>
- 
-  <section>
-<h2>Education</h2>
-<p><strong>B.E. in Electronics and Telecommunication Engineering</strong><br>
-
-      Army Institute of Technology, Pune | 70.58% | Graduated May 2017
-</p>
-</section>
- 
-  <section>
-<h2>Certifications</h2>
-<ul>
-<li>AZ-900: Microsoft Azure Fundamentals</li>
-<li>DP-900: Microsoft Azure Data Fundamentals</li>
-<li>Google Generative AI Leader Certification</li>
-<li>Databricks Generative AI Fundamentals</li>
-</ul>
-</section>
- 
-  <footer>
-
-    © 2026 Aakash Kumar Jha | Built with GitHub Pages
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="foot-logo">AKJ.dev</div>
+  <p>© 2026 Aakash Kumar Jha · Built &amp; hosted on GitHub Pages</p>
+  <p style="color:var(--txt3)">Pune, India</p>
 </footer>
- 
-</div>
- 
+
+<!-- ── JS: Scroll reveal ──────────────────────────────── -->
+<script>
+  // Intersection observer for .reveal and .tl-item
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .tl-item').forEach(el => io.observe(el));
+
+  // Stagger tl-items
+  document.querySelectorAll('.tl-item').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.15}s`;
+  });
+
+  // Navbar scroll effect
+  const navbar = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    navbar.style.background = window.scrollY > 60
+      ? 'rgba(7,8,13,0.95)'
+      : 'rgba(7,8,13,0.7)';
+  });
+
+  // Animated counter for metrics
+  function animateCounter(el, target, suffix = '') {
+    const isDecimal = target % 1 !== 0;
+    let start = 0;
+    const step = target / 40;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) {
+        el.textContent = isDecimal ? target.toFixed(1) : Math.floor(target);
+        clearInterval(timer);
+      } else {
+        el.textContent = isDecimal ? start.toFixed(1) : Math.floor(start);
+      }
+    }, 35);
+  }
+
+  const metricsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.metric-num');
+        nums[0] && animateCounter(nums[0].childNodes[0], 7.5);
+        nums[1] && animateCounter(nums[1].childNodes[0], 60);
+        nums[2] && animateCounter(nums[2].childNodes[0], 4);
+        nums[3] && animateCounter(nums[3].childNodes[0], 3);
+        metricsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const metricsEl = document.querySelector('.hero-metrics');
+  if (metricsEl) metricsObserver.observe(metricsEl);
+</script>
+
 </body>
 </html>
-
- 
